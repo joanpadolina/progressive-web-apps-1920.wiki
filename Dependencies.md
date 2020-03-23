@@ -1,6 +1,5 @@
-# Dependencies
 
-Table of Contents
+## Table of Contents
 1. [Nodejs](#nodejs)
 1. [Express](#express)
 1. [EJS](#ejs)
