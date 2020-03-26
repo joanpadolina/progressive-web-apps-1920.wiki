@@ -79,7 +79,7 @@ It is a communication tool to your pages but it won't acces the direct document 
 
 ![Imgur](https://i.imgur.com/Ju8LoJD.png)
 
-To load the service worker place in the footer or at the end of the body  a script looking for the navigator which registers the sw.
+To be able to use a Service Worker, try adding the next code underneath the body just before the `</body>` end tag. Here the registration would be succesfull when 
 
 ```js
     if ('serviceWorker' in navigator) {
@@ -130,6 +130,37 @@ self.addEventListener('fetch', (e) => {
 * ## Heroku
 
 Deploy time.
+
+If working on a serversided web-app there are some things that isn't obvious. In many cases you'll have what the call a static html file which include an `index.html`. This would by default shows in Github pages. But in this case we are working with a templating tool that generates dynamic data into a page, EJS. It won't show the application build and you'll be needing a Deploy mechanism to make this work. Deploy it where you use a `cloud` to manage your build server. Therefor the easy path would using [Heroku](https://dashboard.heroku.com/login).
+
+### *What do you need?
+
+For Heroku there is a lot of important you should be looking at. But the obvious ones is listed below.
+
+1. __Port__ 
+If you hardcoded your port like this: 
+```js
+const port = 3000
+``` 
+there's a good chance it won't work on heroku. Instead create an `.env` file where you store important data like API keys or accounts. And pass this your port like: 
+```js  
+const port = process.env.PORT
+
+```
+2. __Build__
+In your package.JSON check which command is starting up the server. This can be `npm run start` which passes the code:
+```json
+"scripts": {
+ "start": "node server.js"
+}
+```
+
+3. __Check Heroku Logs__
+![heroku logs](https://i.imgur.com/x6u2xlc.png)
+
+This is a little basic but read what the error has to say. Google this error and maybe you'll get wiser and knows how to deal with it the next time you deploy an application. I've noticed that these errors are sometimes to complex where you actually don't know where to begin. Ask someone who has more experience because they probably faced the same problem as you.
+
+
 
 ## Source
 [Manifest](https://developer.mozilla.org/en-US/docs/Web/Manifest)
