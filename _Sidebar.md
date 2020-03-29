@@ -2,4 +2,9 @@
 
 * __[Dependencies](https://github.com/joanpadolina/progressive-web-apps-1920/wiki/Dependencies)__   
 * __[Tool](https://github.com/joanpadolina/progressive-web-apps-1920/wiki/Tool)__ 
+* __[Minified](https://github.com/joanpadolina/progressive-web-apps-1920/wiki/Performance)__ 
+
+
+
+
 
